@@ -3,52 +3,59 @@
 # include <string>
 
 
-std::vector<std::vector<int>> summaryRanges(std::vector<int>& nums) {
-    std::vector<std::vector<int>> ranges;
-    std::vector<int> temp_range;
-    int start = nums[0];
-    temp_range.push_back(start);
-    std::cout << "El for se debe ejecutar " << nums.size() << "veces" << std::endl;
+std::vector<std::string> summaryRanges(std::vector<int>& nums) {
+    std::vector<std::string> ranges;
+    
+    if (nums.empty()){
+        return {};
+    } else {
+    int s = nums[0]; 
+    int e = nums[0];
 
-    for(int i = 0; i < nums.size()- 1; i++){
-        if((nums[i+1] != (nums[i]+1)) && (nums.size() > 1)){
-            std::cout << std:: endl <<"ENTRO AL CONDICIONAL POR TAMAÑO MAYOR"<< std:: endl;
-            temp_range.push_back(nums[i]); // corregir: si el primer elemento n+1 que se verifica no hace parte del rango, se estaria añadiendo al temp arrange dos veces el elemento start inicial
-            ranges.push_back(temp_range); // añadir a temp_range cuando la resta nums[i+1] - nums[i] + 1 == 1, en vez de hacero cuando no se cumpla.
-            temp_range.clear();
-            start = nums[i+1];
-            temp_range.push_back(start);
+    for(int i = 0; i<nums.size(); i++){
+        if(i == nums.size()-1){
+            if(e > s){
+                std::string range = s + "->" + e;
+                ranges.push_back(range);
+                
+            } else if (e == s){
+                std::string range = std::to_string(s);
+                ranges.push_back(range);
             
-            if(((i+1) == (nums.size()-1))){
-                ranges.push_back(temp_range);
+
             }
-            //
-            //
-            for(int i = 0; i<ranges.size(); i++){
-                for(int j = 0; j<ranges[i].size(); j++){
-                    std::cout<< "||"<<ranges[i][j] <<"||"<< " ";
+            return ranges;
+
+        } else {
+
+                if(nums[i+1] == nums[i] + 1){
+                    if(s==e){
+                        std::string range = std::to_string(s);
+                        ranges.push_back(range);
+                        s = nums[i+1];
+                        e = nums[i+1];
+                        std :: cout << ">>" << range << std::endl; 
+                    } else {
+                        std::string range = std::to_string(s) + "->" + std::to_string(e);
+                        ranges.push_back(range);
+                        std :: cout << ">>" << range << std::endl; 
+                        s = nums[i+1];
+                        e = nums[i+1];
+                    }
+
+                } else {
+                    e = nums[i+1];
                 }
-            std::cout << " ----- " << std::endl ;
-            }
-
-        }
-        if(nums.size() == 1){
-            std::cout << std:: endl <<"ENTRO AL CONDICIONAL POR TAMAÑO 1"<< std:: endl;
-            //std::string single_range = std::to_string(nums[0]);
-            std::vector<int> single_range = {nums[0]};
-            ranges.push_back(single_range);
-            return ranges;
             
-
         }
-        if(nums.size() == 0){
-            std::cout << std:: endl <<"ENTRO AL CONDICIONAL POR TAMAÑO 0"<< std:: endl;
-            return ranges;
-        }
-        
-
 
     }
+    }
+
+    
+
+
+
     return ranges;
         
     }
@@ -56,15 +63,12 @@ std::vector<std::vector<int>> summaryRanges(std::vector<int>& nums) {
 
 int main(){
 
-    std::vector<int> nums = {0,2,3,4,6,8,9};
-    std::vector<std::vector<int>> result = summaryRanges(nums);
-    
+    std::vector<int> nums = {};
+    std::vector<std::string> result = summaryRanges(nums);
     for(int i = 0; i<result.size(); i++){
-        for(int j = 0; j<result[i].size(); j++){
-            std::cout<< result[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
+        std::cout << result[i] << " ";
+    } 
+    
 
     return 0;
 }
