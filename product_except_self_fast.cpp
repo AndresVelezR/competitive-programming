@@ -4,10 +4,11 @@
 
 std::vector<int> productExceptSelf(std::vector<int>& nums) {
     std::vector<int> answer;
+    int n = nums.size();
 
     // pre
     int current_pre = nums[0];
-    std::vector<int> pre_vec = {current_pre};
+    std::vector<int> pre_vec = {n, 1};
     for(int i = 1; i<nums.size();i++){
         int temp;
         temp = current_pre * nums[i];
