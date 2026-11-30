@@ -1,29 +1,36 @@
 # Contributing
 
-## Naming and layout
+## Add a solution
 
-- Use English for documentation, comments, identifiers, and commit messages.
-- Store judge solutions in `solutions/<judge>/<id>-<kebab-case-title>/`.
-- Pad LeetCode IDs to at least four digits; keep the official problem slug recognizable.
-- Keep one maintained `solution.cpp` and one explanatory `README.md` per problem.
-- Add a judge directory only when adding an actual solution for that platform.
-- Keep experimental or superseded code in `practice/` or `archive/attempts/` and label its status.
+1. Create `solutions/<judge>/<id>-<problem-slug>/`. Pad LeetCode IDs to at least
+   four digits and use the official problem slug.
+2. Add one `solution.cpp` using standard C++11 headers and the judge's interface.
+   Keep debug output, temporary experiments, and superseded drafts out of the repository.
+3. Add a `README.md` with these sections: Approach, Complexity, Assumptions and
+   edge cases, and Validation. Link to the original problem and disclose input mutation.
+4. Add focused regression cases to `tests/solutions_test.cpp`. Follow the existing
+   class-renaming pattern to include another judge solution in the shared driver.
+5. Update the root problem index and test count, then run the documented test command.
 
-## Solution checklist
+Use English throughout. Keep four-space indentation, LF line endings, and a final
+newline. Add new judge directories only when they contain an actual solution.
+Do not commit generated binaries, personal editor settings, or credentials.
 
-1. Use standard C++ headers and the judge's expected interface.
-2. Document the invariant, input assumptions, mutation, and time/space complexity.
-3. Remove debugging output from maintained solutions.
-4. Add meaningful tests to `tests/solutions_test.cpp` and run the documented command.
-5. Update the problem index in the root README.
-6. Keep binaries, personal editor settings, and credentials out of Git.
+## Commit changes
 
-## Commits
+Follow Conventional Commits: `type(scope): description`, with an optional scope
+and a concise English imperative description. Keep each commit focused.
 
-Use `type(scope): description` (scope optional), with an English imperative description.
-Typical types are `feat`, `fix`, `docs`, `test`, `refactor`, and `chore`.
-Keep each commit coherent. Do not add automated co-author trailers or generated-by
-attribution. Preserve existing published history unless a rewrite is explicitly agreed.
+```text
+feat(leetcode): add binary search solution
+fix(leetcode): handle integer boundaries in summary ranges
+test(leetcode): cover nested intervals
+docs: clarify solution complexity
+chore(repo): simplify repository structure
+```
 
-Before committing, inspect `git diff --check` and `git diff --staged`.
-Before pushing, fetch the remote and confirm the branch includes its latest changes.
+Do not add automated co-author trailers or tool attribution. Preserve published
+history unless a rewrite has been explicitly agreed.
+
+Before committing, run the tests and inspect `git diff --check` and
+`git diff --staged`. Before pushing, fetch and integrate any remote changes.
