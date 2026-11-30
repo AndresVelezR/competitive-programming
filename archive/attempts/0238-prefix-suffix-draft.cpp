@@ -29,7 +29,7 @@ std::vector<int> productExceptSelf(std::vector<int>& nums) {
         pos += 1;
         current_suff = temp;
     }
-    
+
     for(int i = 0; i<nums.size(); i++){
         int pre, suff;
         if(i == 0){
@@ -43,13 +43,13 @@ std::vector<int> productExceptSelf(std::vector<int>& nums) {
             suff = suff_vec[i + 1];
         }
         answer.push_back( pre * suff);
-        
+
 
 
     }
 
     return answer;
-        
+
     }
 
 

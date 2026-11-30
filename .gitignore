@@ -1,0 +1,17 @@
+# Local workspace and recovery copies
+.local-backup/
+.vscode/
+build/
+# Original local executables
+/p
+/t
+/y
+# Compiler outputs
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+.DS_Store
+Thumbs.db

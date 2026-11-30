@@ -8,13 +8,13 @@ std::vector<int> productExceptSelf(std::vector<int>& nums) {
     for(int i = 0; i<nums.size(); i++){
         std::vector<int> partial = nums;
         partial.erase(partial.begin() + i);
-        //std:: cout << "se elimino el nums[i] = " << partial[i];
+        //std:: cout << "removed nums[i] = " << partial[i];
         int product = std::accumulate(partial.begin(), partial.end(), 1, std::multiplies<int>());
         answer.push_back(product);
         }
-    
+
     return answer;
-        
+
     }
 
 

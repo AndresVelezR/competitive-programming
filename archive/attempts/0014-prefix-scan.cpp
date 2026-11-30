@@ -4,7 +4,7 @@
 
 
 std::string longestCommonPrefix(std::vector<std::string>& strs) {
-    
+
     std::string partial = strs[0];
 
     for(int i = 1; i < strs.size(); i++){
@@ -14,20 +14,20 @@ std::string longestCommonPrefix(std::vector<std::string>& strs) {
         for(int j = 0; j < strs[i].size(); j++){
             if((strs[i][j] != partial[j])){
                 partial = partial.substr(0, j);
-                
+
                 break;
-                
+
 
             }
-            
+
             else {
                 if(strs[i].size() < partial.size()){
                     partial = partial.substr(0, strs[i].size());
 
                 }
-                
+
             }
-            
+
 
 
 
@@ -35,9 +35,9 @@ std::string longestCommonPrefix(std::vector<std::string>& strs) {
 
     }
     return partial;
-        
 
-        
+
+
     }
 
 int main(){
